@@ -1,4 +1,5 @@
 :root {
+  color-scheme: only light;
   --c-brand: #D9E3CF;
   --c-paper: #FAF6F0;
   --c-white: #FFFFFF;
@@ -309,6 +310,15 @@ img {
 .item__actions {
   display: flex;
   gap: 0.4rem;
+}
+
+.item.is-hidden .item__thumb,
+.item.is-hidden .item__title {
+  opacity: 0.5;
+}
+
+.item__off {
+  color: var(--c-danger);
 }
 
 .item__btn {
