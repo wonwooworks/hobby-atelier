@@ -1,5 +1,5 @@
 :root {
-  color-scheme: only light;
+  color-scheme: light dark;
   --c-brand: #D9E3CF;
   --c-paper: #FAF6F0;
   --c-white: #FFFFFF;
@@ -510,4 +510,26 @@ img {
 .seed__text {
   font-size: 0.9rem;
   line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-paper: #FAF6F0;
+    --c-white: #FFFFFF;
+    --c-ink: #3E4A35;
+  }
+
+  html,
+  body {
+    background-color: var(--c-paper);
+    color: var(--c-ink);
+  }
+
+  dialog,
+  input,
+  textarea,
+  select {
+    background-color: var(--c-white);
+    color: var(--c-ink);
+  }
 }

@@ -7,7 +7,7 @@
 }
 
 :root {
-  color-scheme: only light;
+  color-scheme: light dark;
   --paper: #FFFAF5;
   --bg: #FBEEE4;
   --bg-2: #F5E2D4;
@@ -2157,6 +2157,28 @@ svg .ln--white {
 
   #gallery {
     scroll-snap-align: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #FFFAF5;
+    --bg: #FBEEE4;
+    --ink: #3E4A35;
+  }
+
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  dialog,
+  input,
+  textarea,
+  select {
+    background-color: var(--paper);
+    color: var(--ink);
   }
 }
 
