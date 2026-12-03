@@ -311,11 +311,12 @@ document.addEventListener('click', async (event) => {
 
 const workDots = document.querySelector('[data-work-dots]');
 const phone = window.matchMedia('(max-width: 767px)');
+const short = window.matchMedia('(min-width: 768px) and (max-height: 760px)');
 let workPageIndex = 0;
 const showWorkPage = (index, animate) => {
   if (!worksList) return;
   const cards = [...worksList.children];
-  const per = phone.matches ? 4 : 8;
+  const per = phone.matches || short.matches ? 4 : 8;
   const count = Math.max(1, Math.ceil(cards.length / per));
   workPageIndex = Math.min(Math.max(index, 0), count - 1);
   cards.forEach((li, i) => {
@@ -340,6 +341,7 @@ if (workDots) workDots.addEventListener('click', (event) => {
 });
 updateSlide();
 phone.addEventListener('change', () => showWorkPage(0, false));
+short.addEventListener('change', () => showWorkPage(0, false));
 
 function onSwipe(el, go) {
   let x0 = null;
