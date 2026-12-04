@@ -310,8 +310,8 @@ document.addEventListener('click', async (event) => {
 });
 
 const workDots = document.querySelector('[data-work-dots]');
-const phone = window.matchMedia('(max-width: 767px)');
-const short = window.matchMedia('(min-width: 768px) and (max-height: 760px)');
+const phone = window.matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+const short = window.matchMedia('(min-width: 768px) and (orientation: landscape) and (max-height: 760px)');
 let workPageIndex = 0;
 const showWorkPage = (index, animate) => {
   if (!worksList) return;
@@ -402,7 +402,7 @@ window.addEventListener('hashchange', () => showPage(location.hash, true));
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 showPage(location.hash, false);
 loadRemoteWorks();
-const desk = window.matchMedia('(min-width: 768px)');
+const desk = window.matchMedia('(min-width: 1024px), (min-width: 768px) and (orientation: landscape)');
 function fitHeroes() {
   const heroes = [...document.querySelectorAll('.hero--fit, .hero--gallery')];
   if (!desk.matches) { heroes.forEach((hero) => { hero.style.removeProperty('--vl'); hero.style.removeProperty('--vr'); }); return; }
