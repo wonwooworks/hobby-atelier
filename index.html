@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Quicksand:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="stylesheet" href="style.css?v=26">
 </head>
 
 <body>
@@ -481,8 +481,9 @@
               <ellipse class="f-pink ns" cx="38.5" cy="48" rx="2.6" ry="1.6" />
             </svg></span>
           <div class="photo-frame">
-            <a class="map" href="https://map.naver.com/p/entry/place/1461756928" target="_blank" rel="noopener"
-              aria-label="네이버 지도에서 취미공작소 위치 열기">
+            <div class="map map--naver" data-naver-map data-address="경기 수원시 팔달구 창룡대로 83-14" hidden></div>
+            <a class="map map--sketch" href="https://map.naver.com/p/entry/place/1461756928" target="_blank"
+              rel="noopener" aria-label="네이버 지도에서 취미공작소 위치 열기">
               <svg class="mini-map" viewBox="0 0 520 412" role="img" aria-labelledby="mini-map-title mini-map-desc">
                 <title id="mini-map-title">취미공작소 약도</title>
                 <desc id="mini-map-desc">창룡대로 큰길에서 한 블록 안쪽 골목, 연무초등학교 바로 아래에 공방이 있어요. 위쪽에 연무대 공영주차장, 아래쪽에 공영주차장이 있고 큰길
@@ -635,7 +636,7 @@
           </dl>
           <div class="actions">
             <a class="btn btn--main" href="https://map.naver.com/p/entry/place/1461756928" target="_blank"
-              rel="noopener">네이버 지도에서 보기<svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+              rel="noopener">네이버 지도로 길찾기<svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 5l7 7-7 7" />
               </svg></a>
             <button class="btn btn--sub" type="button" data-copy="경기 수원시 팔달구 창룡대로 83-14 1층">주소 복사하기</button>
@@ -740,7 +741,7 @@
 
   <script src="config.js?v=3"></script>
   <script src="works-default.js?v=1"></script>
-  <script src="main.js?v=21"></script>
+  <script src="main.js?v=22"></script>
 </body>
 
 </html>

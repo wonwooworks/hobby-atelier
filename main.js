@@ -426,3 +426,57 @@ document.querySelectorAll('.hero--fit .hero__text, .hero--gallery .hero__text').
 window.addEventListener('resize', fitHeroes);
 if (document.fonts) document.fonts.ready.then(fitHeroes);
 fitHeroes();
+
+function initNaverMap() {
+  const box = document.querySelector('[data-naver-map]');
+  const key = CONFIG.naverMapKey;
+  if (!box || !key) return;
+  const sketch = box.parentElement.querySelector('.map--sketch');
+  window.navermap_authFailure = () => {
+    box.hidden = true;
+    if (sketch) sketch.hidden = false;
+  };
+  const draw = (pos) => {
+    box.hidden = false;
+    if (sketch) sketch.hidden = true;
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    const map = new naver.maps.Map(box, {
+      center: pos,
+      zoom: 17,
+      scrollWheel: false,
+      draggable: !touch,
+      pinchZoom: true,
+      zoomControl: true,
+      zoomControlOptions: { position: naver.maps.Position.TOP_RIGHT, style: naver.maps.ZoomControlStyle.SMALL },
+      mapDataControl: false,
+      scaleControl: false
+    });
+    new naver.maps.Marker({
+      position: pos,
+      map,
+      icon: {
+        content: '<a class="map-pin" href="' + (CONFIG.naverPlaceUrl || '#') + '" target="_blank" rel="noopener"><img src="images/logo.png" alt=""><span>취미공작소</span></a>',
+        anchor: new naver.maps.Point(22, 52)
+      }
+    });
+  };
+  const ready = () => {
+    if (CONFIG.shopLat && CONFIG.shopLng) {
+      draw(new naver.maps.LatLng(CONFIG.shopLat, CONFIG.shopLng));
+      return;
+    }
+    naver.maps.Service.geocode({ query: box.dataset.address }, (status, res) => {
+      const hit = status === naver.maps.Service.Status.OK && res.v2 && res.v2.addresses[0];
+      if (hit) draw(new naver.maps.LatLng(Number(hit.y), Number(hit.x)));
+    });
+  };
+  const s = document.createElement('script');
+  s.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(key) + '&submodules=geocoder';
+  s.async = true;
+  s.onload = () => {
+    if (window.naver && naver.maps && naver.maps.Service) ready();
+    else if (window.naver && naver.maps) naver.maps.onJSContentLoaded = ready;
+  };
+  document.head.appendChild(s);
+}
+initNaverMap();

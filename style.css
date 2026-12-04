@@ -1873,6 +1873,11 @@ svg .ln--white {
     max-height: none;
   }
 
+  .map--naver {
+    height: 20rem;
+    min-height: 0;
+  }
+
   .hero {
     flex-direction: column;
     align-items: stretch;
@@ -2315,6 +2320,58 @@ svg .ln--white {
   .dd--hero[style^="left:5%"] {
     display: none;
   }
+}
+
+.map--naver {
+  width: 100%;
+  height: min(36rem, calc(100dvh - var(--top-h) - var(--bottom-h) - 8rem));
+  min-height: 18rem;
+}
+
+.map--naver[hidden],
+.map--sketch[hidden] {
+  display: none;
+}
+
+.map-pin {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #FFFEFB;
+  box-shadow: 0 3px 0 rgba(62, 74, 53, 0.25);
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  color: var(--ink);
+  white-space: nowrap;
+  text-decoration: none;
+  translate: 0 -0.4rem;
+}
+
+.map-pin::after {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  bottom: -0.5rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  background: #FFFEFB;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  rotate: 45deg;
+}
+
+.map-pin {
+  position: relative;
+}
+
+.map-pin img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {
